@@ -38,12 +38,12 @@ does, and bothy hands your host string to it untouched.
 
 So the two things that catch people out are the two that would catch `ssh` out:
 
-**The account.** `bothy connect 192.168.30.93` logs in as *your local
+**The account.** `bothy connect 192.168.1.42` logs in as *your local
 username*, because that is what ssh does with a bare address. On someone else's
 machine that is usually wrong. Name it instead:
 
 ```sh
-bothy connect bryan@192.168.30.93
+bothy connect <user>@192.168.1.42
 ```
 
 bothy prints the account before it connects, so you can see which one it is
@@ -57,8 +57,8 @@ The tidier fix for a machine you use often is an entry in `~/.ssh/config`:
 
 ```
 Host <client>
-    HostName 192.168.30.93
-    User bryan
+    HostName 192.168.1.42
+    User <user>
     IdentityFile ~/.ssh/id_<client>
 ```
 
